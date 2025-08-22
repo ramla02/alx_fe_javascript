@@ -7,9 +7,7 @@ const quotes = [
 const quoteDisplay = document.getElementById('quoteDisplay');
 const newQuoteBtn = document.getElementById('newQuote');
 const categoryFilter = document.getElementById('categoryFilter');
-const addQuoteBtn = document.getElementById('addQuoteBtn');
-const newQuoteText = document.getElementById('newQuoteText');
-const newQuoteCategory = document.getElementById('newQuoteCategory');
+const formContainer = document.getElementById('formContainer');
 
 function updateCategoryDropdown() {
   const categories = [...new Set(quotes.map(q => q.category))];
@@ -38,9 +36,9 @@ function showRandomQuote() {
   quoteDisplay.textContent = filteredQuotes[randomIndex].text;
 }
 
-function addQuote() {
-  const text = newQuoteText.value.trim();
-  const category = newQuoteCategory.value.trim();
+function addQuote(textInput, categoryInput) {
+  const text = textInput.value.trim();
+  const category = categoryInput.value.trim();
   
   if (!text || !category) {
     alert("Please fill in both fields.");
@@ -49,10 +47,34 @@ function addQuote() {
 
   quotes.push({ text, category });
   updateCategoryDropdown();
-  newQuoteText.value = '';
-  newQuoteCategory.value = '';
+  textInput.value = '';
+  categoryInput.value = '';
 }
 
-newQuoteBtn.addEventListener('click', showRandomQuote);
-addQuoteBtn.addEventListener('click', addQuote);
-document.addEventListener('DOMContentLoaded', updateCategoryDropdown);
+function createAddQuoteForm() {
+  const textInput = document.createElement('input');
+  textInput.type = 'text';
+  textInput.placeholder = 'Enter a new quote';
+  textInput.style.margin = '5px';
+
+  const categoryInput = document.createElement('input');
+  categoryInput.type = 'text';
+  categoryInput.placeholder = 'Enter quote category';
+  categoryInput.style.margin = '5px';
+
+  const addButton = document.createElement('button');
+  addButton.textContent = 'Add Quote';
+  addButton.style.margin = '5px';
+
+  addButton.addEventListener('click', () => addQuote(textInput, categoryInput));
+
+  formContainer.appendChild(textInput);
+  formContainer.appendChild(categoryInput);
+  formContainer.appendChild(addButton);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  updateCategoryDropdown();
+  createAddQuoteForm();
+  newQuoteBtn.addEventListener('click', showRandomQuote);
+});
